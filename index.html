@@ -32,6 +32,9 @@ strong{color:var(--strong)}
 .mod ul{margin:10px 0 0 20px}.mod li+li{margin-top:5px}
 .mod figure{margin-top:16px}.mod figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px}
 @media(max-width:560px){.wrap{padding:14px 12px 32px}.hero,.card{padding:22px 18px}.bot svg{width:60px;height:60px}.bot{gap:16px}.accs{grid-template-columns:1fr 1fr;gap:12px}}
+.hint{font-size:14px;color:var(--muted);margin-top:8px}
+.mod figure.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.mod figcaption{grid-column:1/-1;margin-top:8px;font-size:14px;color:var(--muted)}.mod figure.phone{max-width:560px}
+@media(max-width:560px){.mod figure.two:not(.phone){grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -65,17 +68,25 @@ strong{color:var(--strong)}
 
 <section class="card">
   <h2>Что будет в новой прошивке</h2>
+  <p class="hint">Скриншоты панели на роутере Cudy WBR3000UAX. Устройства, имена и цифры на них для примера. Нажмите на картинку, чтобы увеличить.</p>
   <p>Вместо сложных настроек появится понятная панель на русском языке. Вот что она умеет.</p>
   <div class="mod" id="access">
     <h3>Окно в Европу</h3>
-    <p>Самое главное. Нужные сайты открываются через VPN, а остальные идут напрямую. Ничего включать на телефоне или компьютере не нужно.</p>
+    <p>Самое главное. Нужные сайты открываются через VPN, а остальные идут напрямую. Ничего включать на телефоне или компьютере не нужно. Есть три режима:</p>
     <ul>
+      <li><b>Умный режим.</b> Через VPN идут только выбранные списки и сайты, всё остальное напрямую.</li>
+      <li><b>Всё через VPN (Full VPN).</b> Весь трафик дома идёт через VPN. Сервер выбирается сам или вручную.</li>
+      <li><b>VPN выключен.</b> Всё идёт напрямую, кроме списков, для которых вы включили Kill switch: они будут закрыты.</li>
+    </ul>
+    <figure><a href="img/px-modes.jpg" target="_blank" rel="noopener"><img src="img/px-modes.jpg" alt="Режимы: умный, всё через VPN, VPN выключен" width="1650" height="321" loading="lazy"></a><figcaption>Режим переключается одной кнопкой</figcaption></figure>
+    <ul style="margin-top:16px">
       <li>Готовые списки: YouTube, Instagram и Facebook, Telegram, Discord, X, TikTok, ChatGPT, Claude, Gemini, Roblox, игровые магазины, сервисы для фото и видео, самые популярные заблокированные сайты. Каждый включается своим переключателем.</li>
       <li>Свои сайты: впишите домен или вставьте ссылку, и он тоже пойдёт через VPN.</li>
-      <li>Полный VPN для устройства: переведите телевизор, приставку или телефон в этот режим одним переключателем.</li>
+      <li>Полный VPN для отдельного устройства: в умном режиме переведите телевизор, приставку или телефон в этот режим одним переключателем.</li>
       <li>Сервер выбирается сам, самый быстрый. Можно указать свой для каждого списка и устройства.</li>
     </ul>
-    <!--shot:access-->
+    <figure class="two"><a href="img/px-services.jpg" target="_blank" rel="noopener"><img src="img/px-services.jpg" alt="Списки сервисов" width="879" height="1603" loading="lazy"></a><a href="img/px-services2.jpg" target="_blank" rel="noopener"><img src="img/px-services2.jpg" alt="Roblox, игры, фото и видео" width="879" height="1590" loading="lazy"></a><figcaption>Списки: у каждого свой переключатель и сервер</figcaption></figure>
+    <figure class="two"><a href="img/px-full.jpg" target="_blank" rel="noopener"><img src="img/px-full.jpg" alt="Устройства полностью через VPN" width="831" height="1119" loading="lazy"></a><a href="img/px-sites.jpg" target="_blank" rel="noopener"><img src="img/px-sites.jpg" alt="Мои сайты" width="831" height="566" loading="lazy"></a><figcaption>Полный VPN для отдельных устройств и свои сайты</figcaption></figure>
   </div>
   <div class="mod" id="wifi">
     <h3>Wi-Fi аналитик</h3>
@@ -85,7 +96,7 @@ strong{color:var(--strong)}
       <li>Автовыбор свободного канала.</li>
       <li>Название и пароль Wi-Fi меняются прямо в панели.</li>
     </ul>
-    <!--shot:wifi-->
+    <figure><a href="img/px-wifi.jpg" target="_blank" rel="noopener"><img src="img/px-wifi.jpg" alt="Wi-Fi аналитик" width="1650" height="985" loading="lazy"></a></figure>
   </div>
   <div class="mod" id="balance">
     <h3>Балансировщик</h3>
@@ -95,7 +106,7 @@ strong{color:var(--strong)}
       <li>Включается сам, когда линия перегружена, и выключается, когда она свободна.</li>
       <li>Видно, какое устройство сколько скорости занимает.</li>
     </ul>
-    <!--shot:balance-->
+    <figure><a href="img/px-balance.jpg" target="_blank" rel="noopener"><img src="img/px-balance.jpg" alt="Балансировщик" width="1650" height="2097" loading="lazy"></a></figure>
   </div>
   <div class="mod" id="ads">
     <h3>Блокировщик рекламы</h3>
@@ -103,9 +114,9 @@ strong{color:var(--strong)}
     <ul>
       <li>Статистика: сколько запросов заблокировано по часам.</li>
       <li>Пауза на время, если какой-то сайт не открылся.</li>
-      <li>Свои списки разрешённых и запрещённых сайтов.</li>
+      <li>Свой список разрешённых сайтов.</li>
     </ul>
-    <!--shot:ads-->
+    <figure><a href="img/px-ads.jpg" target="_blank" rel="noopener"><img src="img/px-ads.jpg" alt="Блокировщик рекламы" width="1650" height="1824" loading="lazy"></a></figure>
   </div>
   <div class="mod" id="kids">
     <h3>Родительский контроль</h3>
@@ -113,19 +124,20 @@ strong{color:var(--strong)}
     <ul>
       <li>Время отдыха: например, по будням с 22:00 до 07:00 интернета нет.</li>
       <li>Лимит времени на день, пауза и «ещё 15 минут» одной кнопкой.</li>
-      <li>Запрет сайтов для взрослых и отдельных сервисов, например TikTok и игр.</li>
+      <li>Запрет отдельных сервисов, например TikTok и Roblox.</li>
+      <li>Отчёт за неделю: сколько времени ребёнок был в сети.</li>
     </ul>
-    <!--shot:kids-->
+    <figure><a href="img/px-kids.jpg" target="_blank" rel="noopener"><img src="img/px-kids.jpg" alt="Родительский контроль" width="1650" height="1042" loading="lazy"></a></figure>
   </div>
   <div class="mod" id="home">
     <h3>Всё на одном экране</h3>
     <p>Главная страница показывает скорость, состояние VPN, нагрузку роутера и устройства в сети.</p>
-    <!--shot:home-->
+    <figure><a href="img/px-home.jpg" target="_blank" rel="noopener"><img src="img/px-home.jpg" alt="Главная страница" width="1650" height="1563" loading="lazy"></a></figure>
   </div>
   <div class="mod" id="bot">
     <h3>Управление из любой точки мира</h3>
     <p>Роутером можно управлять через бота в Telegram, даже когда вы не дома. Панель открывается прямо в Telegram, отдельное приложение не нужно.</p>
-    <!--shot:bot-->
+    <figure class="two phone"><a href="img/px-phone.jpg" target="_blank" rel="noopener"><img src="img/px-phone.jpg" alt="Главная на телефоне" width="780" height="1600" loading="lazy"></a><a href="img/px-phone2.jpg" target="_blank" rel="noopener"><img src="img/px-phone2.jpg" alt="Окно в Европу на телефоне" width="780" height="1600" loading="lazy"></a><figcaption>Так панель выглядит на телефоне</figcaption></figure>
   </div>
 </section>
 
