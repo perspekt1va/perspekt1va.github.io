@@ -17,15 +17,21 @@ h2{font-size:21px;line-height:1.3;color:var(--strong);margin:30px 0 10px}
 .card>h2:first-child{margin-top:0}
 p+p{margin-top:14px}
 strong{color:var(--strong)}
-.bot{display:flex;gap:22px;align-items:center}
+.bot{display:grid;grid-template-columns:auto 1fr;gap:20px 22px;align-items:center}
+.bot p+p{margin-top:2px}
 .bot svg{flex:0 0 auto}
-.btn{display:inline-block;margin-top:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px}
+.btn{grid-column:1/-1;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px}
 .btn:hover,.btn:focus-visible{background:var(--blue-dark)}
-.name{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.name{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 .accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:18px}
 .accs a{color:var(--strong);text-decoration:none;font-weight:600;font-size:15px}
 .accs img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;margin-bottom:6px}
-@media(max-width:560px){.wrap{padding:14px 12px 32px}.hero,.card{padding:22px 18px}.bot{flex-direction:column;align-items:flex-start}.accs{grid-template-columns:1fr 1fr;gap:12px}}
+.after{margin-top:20px}
+.mod{padding-top:26px;margin-top:26px;border-top:1px solid var(--border)}
+.mod h3{font-size:18px;line-height:1.35;color:var(--strong);margin-bottom:6px}
+.mod ul{margin:10px 0 0 20px}.mod li+li{margin-top:5px}
+.mod figure{margin-top:16px}.mod figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px}
+@media(max-width:560px){.wrap{padding:14px 12px 32px}.hero,.card{padding:22px 18px}.bot svg{width:60px;height:60px}.bot{gap:16px}.accs{grid-template-columns:1fr 1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -39,8 +45,8 @@ strong{color:var(--strong)}
 <article class="card">
   <h2>Почему так вышло</h2>
   <p>Своих серверов я не держу уже давно и вместо них оплачиваю подписки. За каждого клиента я доплачивал сам. И я не против платить за человека, который заплатил за мой труд: за то, что я всё это нашёл, договорился, приобрёл и настроил.</p>
-  <p>Но нашлись недобросовестные люди, которые стали просто так раздавать и мой труд, и купленный у меня товар. Теперь мне приходится оплачивать и их трафик, причём непростой: появилось очень много серого, близкого к чёрному, и куча торрентов.</p>
-  <p>Они пользовались благами за чужой счёт, а некоторые даже зарабатывали, перепродавая мои инструкции, бекапы и серверы. Когда это происходит бесконтрольно и от этого страдают честные клиенты, это выходит за все рамки допустимого.</p>
+  <p>Но нашлись недобросовестные люди, которые стали просто так раздавать и мой труд, и купленный у меня товар. Теперь мне приходится оплачивать и их трафик, причём непростой: появилось очень много серого, близкого к чёрному трафика, а также торрентов.</p>
+  <p>Они пользовались благами за чужой счёт, а некоторые даже зарабатывали: перепродавая мои инструкции, бекапы и серверы. Когда это происходит бесконтрольно и от этого страдают честные клиенты, это выходит за все рамки допустимого.</p>
   <p>Когда-то я решил, что лучше отдавать серверы вместе с роутером безвозмездно. Давал полный доступ и к настройкам роутера, и к инструкции, сразу готовил бекапы, чтобы всем было удобно. Теперь за это удобство приходится расплачиваться.</p>
   <p><strong>Поэтому решение одно: сайт с инструкцией полностью прекращает работу, со всеми вытекающими.</strong></p>
 
@@ -49,20 +55,88 @@ strong{color:var(--strong)}
 
   <h2>Что получат мои покупатели</h2>
   <p>Оставлять честных и добропорядочных клиентов без поддержки я не хочу и не собираюсь. Вместе с новой прошивкой каждый из вас получит <strong>подписку сроком на год</strong>. Это максимум, о котором я смог договориться.</p>
-  <p>Вы продолжите пользоваться своим роутером и получите множество доработок, а главное, стабильность, которая из-за недобросовестных людей только ухудшалась. Это событие я решил приурочить к Новому году.</p>
+  <p>Вы продолжите пользоваться своим роутером и получите множество доработок, а главное — стабильность, которая из-за недобросовестных людей только ухудшалась. Это событие я решил приурочить к Новому году.</p>
   <p>Обновление получат <strong>только те, кто лично у меня купил роутер, и только на купленное устройство</strong>.</p>
 
   <h2>Что нужно сделать</h2>
   <p>Потребуется подтвердить покупку. Приготовьте скриншот вашего заказа на Авито, где видны моё объявление и мой аккаунт, затем перейдите в бота и оставьте там заявку.</p>
+  <p><strong>Покупали при личной встрече или с доставкой не через Авито?</strong> Тогда так же подготовьте данные заказа и все наши переписки. Клиентов у меня много, поэтому могу не сразу вас вспомнить, не сердитесь.</p>
 </article>
+
+<section class="card">
+  <h2>Что будет в новой прошивке</h2>
+  <p>Вместо сложных настроек появится понятная панель на русском языке. Вот что она умеет.</p>
+  <div class="mod" id="access">
+    <h3>Окно в Европу</h3>
+    <p>Самое главное. Нужные сайты открываются через VPN, а остальные идут напрямую. Ничего включать на телефоне или компьютере не нужно.</p>
+    <ul>
+      <li>Готовые списки: YouTube, Instagram и Facebook, Telegram, Discord, X, TikTok, ChatGPT, Claude, Gemini, Roblox, игровые магазины, сервисы для фото и видео, самые популярные заблокированные сайты. Каждый включается своим переключателем.</li>
+      <li>Свои сайты: впишите домен или вставьте ссылку, и он тоже пойдёт через VPN.</li>
+      <li>Полный VPN для устройства: переведите телевизор, приставку или телефон в этот режим одним переключателем.</li>
+      <li>Сервер выбирается сам, самый быстрый. Можно указать свой для каждого списка и устройства.</li>
+    </ul>
+    <!--shot:access-->
+  </div>
+  <div class="mod" id="wifi">
+    <h3>Wi-Fi аналитик</h3>
+    <p>Показывает, что происходит с вашей сетью и насколько эфир забит соседями.</p>
+    <ul>
+      <li>Загрузка канала и занятость соседями за сутки, на графиках.</li>
+      <li>Автовыбор свободного канала.</li>
+      <li>Название и пароль Wi-Fi меняются прямо в панели.</li>
+    </ul>
+    <!--shot:wifi-->
+  </div>
+  <div class="mod" id="balance">
+    <h3>Балансировщик</h3>
+    <p>Делит интернет так, чтобы загрузка на одном устройстве не мешала остальным.</p>
+    <ul>
+      <li>Игры и звонки идут первыми, загрузки ждут своей очереди.</li>
+      <li>Включается сам, когда линия перегружена, и выключается, когда она свободна.</li>
+      <li>Видно, какое устройство сколько скорости занимает.</li>
+    </ul>
+    <!--shot:balance-->
+  </div>
+  <div class="mod" id="ads">
+    <h3>Блокировщик рекламы</h3>
+    <p>Убирает рекламу и слежку сразу на всех устройствах в доме, без установки программ.</p>
+    <ul>
+      <li>Статистика: сколько запросов заблокировано по часам.</li>
+      <li>Пауза на время, если какой-то сайт не открылся.</li>
+      <li>Свои списки разрешённых и запрещённых сайтов.</li>
+    </ul>
+    <!--shot:ads-->
+  </div>
+  <div class="mod" id="kids">
+    <h3>Родительский контроль</h3>
+    <p>Профиль для ребёнка и его устройств.</p>
+    <ul>
+      <li>Время отдыха: например, по будням с 22:00 до 07:00 интернета нет.</li>
+      <li>Лимит времени на день, пауза и «ещё 15 минут» одной кнопкой.</li>
+      <li>Запрет сайтов для взрослых и отдельных сервисов, например TikTok и игр.</li>
+    </ul>
+    <!--shot:kids-->
+  </div>
+  <div class="mod" id="home">
+    <h3>Всё на одном экране</h3>
+    <p>Главная страница показывает скорость, состояние VPN, нагрузку роутера и устройства в сети.</p>
+    <!--shot:home-->
+  </div>
+  <div class="mod" id="bot">
+    <h3>Управление из любой точки мира</h3>
+    <p>Роутером можно управлять через бота в Telegram, даже когда вы не дома. Панель открывается прямо в Telegram, отдельное приложение не нужно.</p>
+    <!--shot:bot-->
+  </div>
+</section>
 
 <section class="card bot">
   <svg width="84" height="84" viewBox="0 0 240 240" role="img" aria-label="Telegram"><circle cx="120" cy="120" r="120" fill="#2aa1da"/><path fill="#fff" d="M53 118.5 170 73.6c5.4-2 10.2 1.3 8.4 9.6l-19.9 94c-1.5 7-5.6 8.7-11.4 5.4l-31.5-23.2-15.2 14.6c-1.7 1.7-3.1 3.1-6.3 3.1l2.2-32 58.3-52.7c2.5-2.2-.6-3.5-3.9-1.3l-72 45.4-31-9.7c-6.7-2.1-6.9-6.7 1.4-9.9Z"/></svg>
   <div>
-    <p><strong>Заявки принимает бот в Telegram.</strong> Нажмите в нём «Обновление прошивки».</p>
-    <a class="btn" href="https://t.me/Aleksey_Avito_Bot" target="_blank" rel="noopener">Открыть бота</a>
+    <p><strong>Заявки принимает бот в Telegram.</strong></p>
+    <p>Нажмите в нём «Обновление прошивки».</p>
     <span class="name">@Aleksey_Avito_Bot</span>
   </div>
+  <a class="btn" href="https://t.me/Aleksey_Avito_Bot" target="_blank" rel="noopener">Открыть бота</a>
 </section>
 
 <section class="card">
@@ -74,7 +148,11 @@ strong{color:var(--strong)}
     <a href="img/A3.jpg"><img src="img/A3.jpg" width="591" height="1280" alt="Профиль Авито: Алексей 3" loading="lazy">Алексей 3</a>
     <a href="img/A4.jpg"><img src="img/A4.jpg" width="591" height="1280" alt="Профиль Авито: Алексей 4" loading="lazy">Алексей 4</a>
     <a href="img/A5.jpg"><img src="img/A5.jpg" width="591" height="1280" alt="Профиль Авито: Алексей 5" loading="lazy">Алексей 5</a>
+    <a href="img/A7.jpg"><img src="img/A7.jpg" width="591" height="1280" alt="Профиль Авито: Алексей 7" loading="lazy">Алексей 7</a>
+    <a href="img/A8.jpg"><img src="img/A8.jpg" width="591" height="1280" alt="Профиль Авито: Алексей 8" loading="lazy">Алексей 8</a>
+    <a href="img/profiles.jpg"><img src="img/profiles.jpg" width="591" height="1280" alt="Список профилей Авито" loading="lazy">Список профилей</a>
   </div>
+  <p class="after"><strong>Алексей 6 и Алексей 9</strong> заблокировали практически сразу, поэтому их скриншоты не сохранились.</p>
 </section>
 
 </main>
